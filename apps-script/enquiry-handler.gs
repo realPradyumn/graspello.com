@@ -11,7 +11,7 @@
  * After editing this script, use Deploy > Manage deployments > Edit > Version: New version,
  * so the URL stays the same.
  */
-const ALERT_EMAIL = 'contact@graspello.com';
+const ALERT_EMAIL = 'pradyumn@graspello.com';
 const SHEET_NAME = 'Enquiries';
 const HEADERS = ['Received (IST)', 'Name', 'Company', 'Email', 'Phone', 'Enquiry type', 'Message', 'Page', 'Status'];
 
