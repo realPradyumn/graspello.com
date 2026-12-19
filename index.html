@@ -1622,9 +1622,10 @@ footer {
             <label for="message">Message / Requirements *</label>
             <textarea id="message" name="message" placeholder="Describe your requirement — product type, quantity, sizes, delivery location, timeline..." required></textarea>
           </div>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-submit" id="submitBtn">Submit Enquiry &rarr;</button>
+          <p id="formStatus" role="alert" style="font-family:var(--f-body);font-size:.82rem;color:#c0392b;margin-top:.75rem;line-height:1.5;"></p>
           <p style="font-family:var(--f-body);font-size:.76rem;color:var(--g400);margin-top:.75rem;line-height:1.5;">
-            <!-- To activate this form: add action="https://formspree.io/f/YOUR_FORM_ID" to the form tag above after signing up at formspree.io, or connect to your backend. -->
             Your enquiry will be responded to within 1 business day.
           </p>
         </form>
@@ -1757,24 +1758,53 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 // ---- CONTACT FORM ----
-// TO ACTIVATE: Sign up at formspree.io, add your form ID, and change the form action attribute.
-// Or use EmailJS, your own backend, or any other service.
-document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+// Enquiries are sent by FormSubmit (formsubmit.co, free, no account) to contact@graspello.com.
+// The very first submission triggers a one-time "Activate form" email to contact@graspello.com;
+// click it once and every later enquiry arrives in that inbox.
+const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/contact@graspello.com';
+document.getElementById('enquiryForm').addEventListener('submit', async function(e) {
   e.preventDefault();
+  const form = this;
   const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('formStatus');
+  if (form.querySelector('input[name="_honey"]').value) return; // bot trap
   btn.textContent = 'Sending...';
   btn.disabled = true;
-  // Simulated — replace with actual fetch() to your form handler
-  setTimeout(() => {
-    btn.textContent = 'Enquiry Received — We\'ll be in touch soon!';
+  status.textContent = '';
+  const d = new FormData(form);
+  const payload = {
+    _subject: 'Website enquiry: ' + (d.get('etype') || 'General') + ' - ' + (d.get('company') || d.get('name')),
+    _template: 'table',
+    _replyto: d.get('email'),
+    Name: d.get('name'),
+    Company: d.get('company'),
+    Email: d.get('email'),
+    Phone: d.get('phone'),
+    'Enquiry type': d.get('etype'),
+    Message: d.get('message'),
+    Page: location.href
+  };
+  try {
+    const res = await fetch(ENQUIRY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+    btn.textContent = 'Enquiry Received. We\'ll be in touch soon!';
     btn.style.background = 'var(--copper)';
-    this.reset();
+    form.reset();
     setTimeout(() => {
-      btn.textContent = 'Submit Enquiry →';
+      btn.textContent = 'Submit Enquiry \u2192';
       btn.style.background = '';
       btn.disabled = false;
     }, 5000);
-  }, 900);
+  } catch (err) {
+    btn.textContent = 'Submit Enquiry \u2192';
+    btn.disabled = false;
+    status.innerHTML = 'Sorry, your enquiry could not be sent. Please email <a href="mailto:contact@graspello.com">contact@graspello.com</a> or call <a href="tel:+918882847378">+91 8882847378</a>.';
+  }
 });
 </script>
 
