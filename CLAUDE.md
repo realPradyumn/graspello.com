@@ -24,10 +24,12 @@ distribution partner for M.M. Traders, IS 694 BIS-licensed PVC wire manufacturer
 - Images: `G..png`, `G. (2).png`, `G.-3.png`, `graspelloblue.png`.
 
 ## Enquiry form
-- The "Submit Enquiry" form (`#enquiryForm`) posts via JavaScript to FormSubmit:
-  `https://formsubmit.co/ajax/contact@graspello.com` (free, no account).
-- If the inbox address changes, update `ENQUIRY_ENDPOINT` in `index.html`. FormSubmit then
-  sends a one-time activation email to the new address that must be clicked.
+- The "Submit Enquiry" form (`#enquiryForm`) posts JSON (as text/plain) to a Google Apps Script
+  web app in Graspello's own Google account. Its URL is `ENQUIRY_ENDPOINT` in `index.html`.
+- Script source: `apps-script/enquiry-handler.gs`. It appends each enquiry to the "Enquiries"
+  tab of the bound Google Sheet and emails an alert to pradyumn@graspello.com (ALERT_EMAIL). Editing the copy in this repo
+  does NOT change the live script: paste it into the Apps Script editor and redeploy
+  (Manage deployments > Edit > New version) so the URL stays the same.
 - Keep the hidden `_honey` field (spam trap) and the error fallback message.
 
 ## Business facts to keep consistent
