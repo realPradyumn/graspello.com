@@ -1761,7 +1761,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 // Enquiries go to a Google Apps Script web app in Graspello's own Google account
 // (source: apps-script/enquiry-handler.gs). It logs each enquiry to a Google Sheet
 // and emails an alert to pradyumn@graspello.com. Paste the web app's /exec URL below.
-const ENQUIRY_ENDPOINT = 'PASTE_APPS_SCRIPT_EXEC_URL_HERE';
+const ENQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxmsfDoX83r8lR2K7ZGacjJBH7kkX01wzbxTRbmLT0eVyVLNnhhT4hM6aiUHh2vf9ACWQ/exec';
 document.getElementById('enquiryForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const form = this;
