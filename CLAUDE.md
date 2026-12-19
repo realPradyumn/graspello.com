@@ -19,6 +19,10 @@ distribution partner for M.M. Traders, IS 694 BIS-licensed PVC wire manufacturer
    keep track of website work, so keep it short and plain.
 4. Write clear commit messages (not "Update index.html").
 
+## Cockpit rule
+
+When you ship, finish a step, get stuck, or need Prady, update the cockpit. In a Claude project thread, send the cockpit thread (cmsg_01VJ7e1WEDfBCWwBmhcqskAs9t3JQGnnFeNNnxkN9fpFsT) a one-line update. In Claude Code on Prady's Mac, also log it in CHANGELOG.md.
+
 ## Site structure
 - `index.html` — single-page site (all CSS and JS inline). `syles.css` is a small extra file.
 - Images: `G..png`, `G. (2).png`, `G.-3.png`, `graspelloblue.png`.
