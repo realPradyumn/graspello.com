@@ -2,4 +2,6 @@
 
 Newest first. One line per change: `- YYYY-MM-DD · source · what changed`.
 
+- 2026-12-19 · Claude web · Enquiry form switched from FormSubmit to a Google Apps Script web app (own Google account): logs to a Google Sheet + emails contact@graspello.com. Script in apps-script/.
+
 - 2026-12-19 · Claude web · Enquiry form now actually sends: posts to contact@graspello.com via FormSubmit, with spam trap and an error fallback. Added CLAUDE.md (workflow rules) and this CHANGELOG.
